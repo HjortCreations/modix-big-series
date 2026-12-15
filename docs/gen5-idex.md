@@ -35,6 +35,34 @@ Use the separate BIG-60 positive envelope only after checking local travel. Impo
 Griffin T0 0.4 mm, 0.2 mm layers, FormFutura ePETG 245/235 C, 15 mm3/s. Bed heat is external.
 Reslice old jobs. Offline checks do not qualify physical motion or print quality.
 
+## Optional filament monitors
+
+The GEN5 ZIP includes two opt-in files under `optional/`. Use them only with
+P7 pulsed sensors on the matching tool boards. The T0 print profile remains
+single-tool. Neither the slicer nor the homing generator installs these files.
+
+| Tool | File | Drive | Input |
+|---|---|---|---|
+| T0 | `clog_primary.g` | D0 | `20.io2.in` |
+| T1 | `clog_secondary.g` | D1 | `21.io2.in` |
+
+Both use `S1 L2.345 E15 R10:2000`. Monitoring is enabled during SD printing.
+The 2.345 mm/pulse value is provisional. The nominal comparison length is
+15 mm of commanded filament. The 10–2000% window prioritizes loss of feed.
+It tolerates large pulse spikes and can miss partial clogs or excess movement.
+Extra pulses can also mask a stall. Do not rely on a fixed stopping distance.
+
+Back up both original files. Verify the input pins, drive mapping, pause handler
+and existing `config.g` calls before copying the selected files into `0:/sys/`
+while idle. After restart query `M591 D0` and `M591 D1` separately. Check
+the reported limits, then verify normal feed and fault detection under
+supervision for each tool. Restore the original files and restart to roll back.
+
+T0 completed the remaining 2.2 m of one print without another monitor pause
+after the limits changed. Pulse readings varied substantially. T1 uses the
+same settings and still needs a print test. A real feed failure remains
+untested on both tools.
+
 ## Validation
 
 Run `python tools/check.py`, `python tools/build.py --all` and

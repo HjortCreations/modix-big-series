@@ -117,8 +117,14 @@ def bundle():
                    for key,values in groups.items())
 
 
+def optional_monitors():
+    return {name: text(PREFIX+'optional/'+name)
+            for name in ('clog_primary.g', 'clog_secondary.g')}
+
+
 def package():
     files = {'sys/'+k:v.encode() for k,v in overlay().items()}
+    files.update({'optional/'+k:v.encode() for k,v in optional_monitors().items()})
     files.update(licensing_files())
     files['BIG60-Griffin-PETG.ini'] = bundle().encode()
     files['README.md'] = text('docs/gen5-idex.md').encode()

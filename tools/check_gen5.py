@@ -7,12 +7,17 @@ import subprocess
 import sys
 import tempfile
 
-from gen5_idex import overlay, bundle
+from gen5_idex import overlay, bundle, optional_monitors
 from validate_slicer import box, commands, flow
 
 
 def check():
     files = overlay()
+    monitors = optional_monitors()
+    assert files.keys().isdisjoint(monitors)
+    for i, name in enumerate(('clog_primary.g', 'clog_secondary.g')):
+        commands = [s.strip() for s in monitors[name].splitlines() if s.strip() and not s.startswith(';')]
+        assert commands == [f'M591 D{i} P7 C"{20+i}.io2.in" S1 L2.345 E15 R10:2000']
     tilt, stop = files['g32_u.g'], files['stop.g']
     assert 'M203 Z600' not in tilt and 'F600:180' not in tilt
     assert re.findall(r'G30 P(\d)', tilt) == list('01233210')

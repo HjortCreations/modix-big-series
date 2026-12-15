@@ -136,3 +136,5 @@ python tools/build.py --all
 
 [Experimental Griffin T0 integration](docs/gen5-idex.md) requires local GEN5 homing files and separate commissioning.
 [Optional T0 and T1 filament monitors](docs/gen5-idex.md#optional-filament-monitors) are packaged separately from the active system files.
+
+[Compare X, Y and U input shaping measurements](examples/big-60-gen5-idex/input-shaping/) from a BIG-60 GEN5 IDEX.

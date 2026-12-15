@@ -285,6 +285,8 @@ def main():
         for ident,selection in read('slicer/profiles.json').items():
             archive('profile-'+ident,profile_files(selection))
     if args.all:
+        from gen5_idex import package
+        package()
         for recipe in sorted((ROOT/'recipes').glob('*.json')):
             files = build(recipe, ROOT/'dist'/recipe.stem)
             archive('example-'+recipe.stem,files)

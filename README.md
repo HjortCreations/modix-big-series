@@ -131,3 +131,7 @@ python tools/build.py --all
 - recipes/: optional example combinations of those components.
 
 [Maintenance rules](AGENTS.md) · [Where to make changes](docs/maintenance.md) · [Validation status](docs/validation.md)
+
+## GEN5 with IDEX
+
+[Experimental Griffin T0 integration](docs/gen5-idex.md) requires local GEN5 homing files and separate commissioning.

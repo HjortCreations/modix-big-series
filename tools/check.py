@@ -242,5 +242,7 @@ def starter_checks():
     return len(printers)
 
 if __name__=='__main__':
+    from check_gen5 import check
+    check()
     privacy()
     print(f'PASS: {starter_checks()} starter printer presets; {independence()} machine-independent profiles; {composition()} example recipes; {geometry()} actual U/mesh geometry cases; {stop_checks()} bounded Z cases; shared macro identity, warm retract, cache and privacy')

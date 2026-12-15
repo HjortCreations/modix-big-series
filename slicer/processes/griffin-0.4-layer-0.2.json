@@ -1,0 +1,9 @@
+{
+  "name": "Hjort Creations - BIG GEN5 - Layer 0.2",
+  "base": "big-starter-layer-0.4",
+  "settings": {
+    "layer_height": "0.2", "first_layer_height": "0.2",
+    "elefant_foot_compensation": "0.2", "perimeters": "4",
+    "bottom_solid_layers": "4", "top_solid_layers": "8", "travel_speed": "150"
+  }
+}

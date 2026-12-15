@@ -1,0 +1,5 @@
+{
+  "name": "BIG-60 GEN5",
+  "axis_max": [600, 590, 600],
+  "status": "Positive-coordinate T0 slicer envelope only. Check actual limits and rear carriage clearance."
+}

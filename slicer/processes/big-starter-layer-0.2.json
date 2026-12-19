@@ -1,0 +1,5 @@
+{
+  "nozzle_condition": "== 0.4",
+  "name": "Hjort Creations - BIG Starter - Layer 0.2",
+  "base": "griffin-0.4-layer-0.2"
+}

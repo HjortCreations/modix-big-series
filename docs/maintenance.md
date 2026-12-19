@@ -21,7 +21,7 @@ Change each setting in one place. Shared macros and independent slicer profiles 
 | Ready-to-import starter choices | slicer/starter.json |
 | Sourced starter model sizes; no firmware geometry | slicer/machines.json |
 
-The starter is one generated INI with all supported model/head combinations. Never maintain 15 hand-edited copies.
+The starter is one generated INI with all supported model/head combinations. Each variant can override the default process in slicer/starter.json. Keep the nozzle condition in the process definition.
 Process/material/nozzle components can use a base component within the same group; the builder resolves inheritance.
 Dependencies use stable family/head markers in printer_notes, not display names, customer names or a list of model names.
 The starter's selected filament emits its PA; earlier independent/example packages retain their existing PA placement.

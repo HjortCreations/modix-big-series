@@ -218,13 +218,18 @@ def starter_checks():
     printers={name:value for name,value in groups.items() if name.startswith('printer:')}
     filaments={name:value for name,value in groups.items() if name.startswith('filament:')}
     processes=[value for name,value in groups.items() if name.startswith('print:')]
-    assert len(processes)==1 and len(filaments)==5
+    assert len(processes)==2 and len(filaments)==5
     enabled=[m for m in read('slicer/machines.json')['models'].values() if m.get('starter_enabled',True)]
-    assert len(printers)==len(enabled)*3
-    process=processes[0]
-    assert process['automatic_extrusion_widths']=='1'
-    assert all(v=='0' for k,v in process.items() if k.endswith(('_extrusion_width','_acceleration')))
-    assert process['max_volumetric_speed']=='0'
+    assert len(printers)==len(enabled)*4
+    for machine in enabled:
+        key='printer:Hjort Creations - '+machine['name']+' - Griffin '
+        assert printers[key+'0.4']['nozzle_diameter']=='0.4'
+        for field in ('bed_shape','max_print_height','default_filament_profile'):
+            assert printers[key+'0.4'][field]==printers[key+'0.8'][field]
+    for process in processes:
+        assert process['automatic_extrusion_widths']=='1'
+        assert all(v=='0' for k,v in process.items() if k.endswith(('_extrusion_width','_acceleration')))
+        assert process['max_volumetric_speed']=='0'
     assert sorted(float(v['filament_max_volumetric_speed']) for v in filaments.values())==[15,25,40,70,80]
     for value in filaments.values():
         assert value['slowdown_below_layer_time']=='45' and value['min_print_speed']=='5'
@@ -235,6 +240,9 @@ def starter_checks():
         assert value['default_filament_profile'].strip('"') in [n.split(':',1)[1] for n in filaments]
         assert not re.search(r'\bM(?:203|572)\b',value['start_gcode'])
         assert value['use_relative_e_distances']=='1' and value['machine_limits_usage']=='time_estimate_only'
+        process=groups['print:'+value['default_print_profile']]
+        layer='0.2' if value['nozzle_diameter']=='0.4' else '0.4'
+        assert process['layer_height']==process['first_layer_height']==layer
         assert float(value['min_layer_height']) <= float(process['layer_height']) <= float(value['max_layer_height'])
         assert 'M204 P250 T800' in value['start_gcode']
         assert value['end_gcode']==text('slicer/gcode/end.gcode').rstrip().replace('\n',r'\n')

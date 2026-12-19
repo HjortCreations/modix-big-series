@@ -98,7 +98,9 @@ def validate_starter(slicer, work, model):
             assert cfg['bed_shape']==printer['bed_shape'] and cfg['nozzle_diameter']==printer['nozzle_diameter']
             assert cfg['max_print_height']==printer['max_print_height']
             assert cfg['slowdown_below_layer_time']=='45' and cfg['min_print_speed']=='5'
-            assert cfg['automatic_extrusion_widths']=='1' and cfg['layer_height']=='0.4'
+            layer='0.2' if printer['nozzle_diameter']=='0.4' else '0.4'
+            assert cfg['automatic_extrusion_widths']=='1'
+            assert cfg['layer_height']==cfg['first_layer_height']==layer
             if 'ePETG' in filament_name:
                 ultra='ULTRA' in filament_name
                 expected_petg={'filament_vendor':'FormFutura','filament_type':'PETG','filament_density':'1.27',
@@ -125,7 +127,7 @@ def validate_starter(slicer, work, model):
             assert paths>100 and 0<bounded_flow<=cap*1.01,(name,qmax,bounded_flow,cap)
             mesh=next(c for c in actual if c.startswith('M98 P"adaptive_mesh.g"'))
             assert (' F40 ' in mesh)==('ULTRA' in name)
-            results.append({'printer':name,'selected_filament':filament_name,'compatible_filaments':expected,
+            results.append({'printer':name,'layer_height':layer,'selected_filament':filament_name,'compatible_filaments':expected,
                             'native_compatibility_query_passed':True,'extruding_paths_checked':paths,
                             'maximum_nominal_flow_mm3_s':qmax,'flow_cap_mm3_s':cap,
                             'flow_with_arc_resolution_allowance_mm3_s':bounded_flow,

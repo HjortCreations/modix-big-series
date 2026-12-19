@@ -104,18 +104,22 @@ def starter_filament(material, head, head_id):
 def starter_groups():
     """Ready-to-import presets; machine dimensions never select material/process values."""
     selection = read('slicer/starter.json')
-    process = component('slicer/processes', selection['process'])
-    print_name = process['name']
-    printing = {**read('slicer/common/print.json'), **process['settings']}
-    printing.update(print_settings_id=print_name,
-                    compatible_printers_condition='printer_notes=~/.*HC_PROFILE_FAMILY=MODIX_BIG;.*/',
-                    notes='Generic BIG starting process; change layer height to suit your nozzle and part.')
-    groups = {'print:'+print_name: printing}
+    groups = {}
     machines = read('slicer/machines.json')['models']
     estimates = component('config/motion', 'nema23-250')['slicer_time_estimates']
     estimates.update(machine_max_feedrate_y='250,250', machine_max_feedrate_z='6.6667,6.6667',
                      machine_max_acceleration_extruding='250,250', machine_max_acceleration_travel='800,800')
     for variant in selection['variants']:
+        process = component('slicer/processes', variant.get('process', selection['process']))
+        print_name = process['name']
+        if 'print:'+print_name not in groups:
+            printing = {**read('slicer/common/print.json'), **process['settings']}
+            printing.update(print_settings_id=print_name,
+                            compatible_printers_condition=('printer_notes=~/.*HC_PROFILE_FAMILY=MODIX_BIG;.*/'
+                                                           ' and printer_notes!~/.*HC_GEN5_IDEX_T0;.*/'
+                                                           ' and nozzle_diameter[0] ' + process['nozzle_condition']),
+                            notes='Generic BIG starting process; change layer height to suit your nozzle and part.')
+            groups['print:'+print_name] = printing
         tool = component('slicer/toolheads', variant['toolhead'])
         head = component('config/toolheads', tool['head'])
         material = component('slicer/materials', variant['material'])
@@ -145,6 +149,7 @@ def starter_groups():
         head = component('config/toolheads',tool['head'])
         material = component('slicer/materials',extra['material'])
         groups['filament:'+material['name']] = starter_filament(material,head,tool['head'])
+    print_name = component('slicer/processes', selection['process'])['name']
     default_model = machines[selection['default_model']]['name']
     groups['presets'] = {'print':print_name, 'filament':component('slicer/materials',selection['variants'][0]['material'])['name'],
                          'printer':'Hjort Creations - '+default_model+' - '+selection['variants'][0]['label']}
@@ -155,8 +160,8 @@ def starter_bundle():
     value = '# Hjort Creations Modix BIG starter profiles. Import Config Bundle in PrusaSlicer.\n'
     value += '# Original Hjort Creations contributions: own-printer use, including business use, is permitted.\n'
     value += '# Commercial redistribution or bundling requires separate permission; earlier and third-party rights remain unchanged.\n'
-    value += '# Terms: https://github.com/HjortCreations/modix-big-series/blob/v0.3.7/LICENSE.md\n'
-    value += '# Notices: https://github.com/HjortCreations/modix-big-series/blob/v0.3.7/THIRD_PARTY_NOTICES.md\n'
+    value += '# Terms: https://github.com/HjortCreations/modix-big-series/blob/v0.3.8/LICENSE.md\n'
+    value += '# Notices: https://github.com/HjortCreations/modix-big-series/blob/v0.3.8/THIRD_PARTY_NOTICES.md\n'
     for name,settings in groups.items():
         value += '\n['+name+']\n'+''.join(f'{k} = {v}\n' for k,v in sorted(settings.items()))
     return value.encode('utf-8')

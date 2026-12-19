@@ -11,14 +11,16 @@ for individuals, companies and organisations. [See how we can help](#setup-servi
 
 ## Get started in PrusaSlicer
 
-**[Download the ready-to-import Hjort Creations BIG starter bundle](https://github.com/HjortCreations/modix-big-series/releases/download/v0.3.7/Hjort-Creations-Modix-BIG-PrusaSlicer.ini)**
+**[Download the ready-to-import Hjort Creations BIG starter bundle](https://github.com/HjortCreations/modix-big-series/releases/download/v0.3.8/Hjort-Creations-Modix-BIG-PrusaSlicer.ini)**
 
 Import the file with **File > Import > Import Config Bundle**. Select your printer/head,
-the **Hjort Creations - BIG Starter - Layer 0.4** print profile and a matching filament profile.
+the matching **BIG Starter** layer profile and a filament. For example, select **Hjort Creations - BIG-60 - Griffin 0.4**,
+**Hjort Creations - BIG Starter - Layer 0.2** and **Hjort Creations - FormFutura ePETG - Griffin**.
+For GEN5 IDEX use the [separate T0 bundle](docs/gen5-idex.md) with its own start sequence.
 No scripts or building are needed. The file contains:
 
-- 15 printer presets: BIG-60, BIG-120X, BIG-120Z, BIG-180X and BIG-Meter, each with Griffin 0.8, Griffin High-Flow 0.8 and ULTRA 1.4.
-- One shared print profile with automatic line widths, 0.4 mm layers and first layer, and 250/800 mm/s² print/travel acceleration in start G-code.
+- 20 printer presets: BIG-60, BIG-120X, BIG-120Z, BIG-180X and BIG-Meter, each with Griffin 0.4, Griffin 0.8, Griffin High-Flow 0.8 and ULTRA 1.4.
+- Two print profiles use automatic line widths and 250/800 mm/s² print/travel acceleration. Griffin 0.4 uses 0.2 mm layers. The other nozzles use 0.4 mm layers.
 - Three generic PLA starting profiles: Griffin **25**, High-Flow **40** and ULTRA **80 mm³/s**. Each targets **45 s** minimum layer time with a 5 mm/s minimum print speed.
 - **FormFutura ePETG for ULTRA:** 245 °C, **70 mm³/s**, 30–75% fan, 100% bridge fan and the same 45 s / 5 mm/s cooling limits. The fan is off for the first three layers.
 - **FormFutura ePETG for standard Griffin:** **245 °C first layer / 235 °C normal layers**, **15 mm³/s**, with the same ePETG fan and cooling settings. Dependencies select the matching head across machine sizes.

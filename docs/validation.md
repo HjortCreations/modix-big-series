@@ -22,7 +22,7 @@ the same cancel.g is included in the shared macro package and all example overla
 These checks do not simulate the firmware scheduler or establish a physical cancel/reprint test.
 GitHub Actions runs the same checks and builds the packages.
 
-Run actual slicer validation with PrusaSlicer 2.9.6:
+Run actual slicer validation with PrusaSlicer 2.9.8:
 
 ```console
 python tools/validate_slicer.py --slicer "/path/to/prusa-slicer-console.exe" --workdir "/path/outside/repo"
@@ -32,8 +32,8 @@ This loads the generated complete INI, slices a locally generated model and chec
 start/end commands, conditional homing, heater temperature changes, acceleration commands and flow limits.
 Bundle sections are also checked for matching settings and preset identities.
 The all-in-one starter is parsed into an isolated PrusaSlicer data directory. The native preset loader slices
-all 15 model/head combinations. Native compatibility queries return PLA plus matching FormFutura ePETG for standard
-Griffin and ULTRA, and PLA only for High-Flow. All 25 allowed model/head/material combinations are sliced.
+all 20 model/head combinations. Native compatibility queries return PLA plus matching FormFutura ePETG for standard
+Griffin and ULTRA, and PLA only for High-Flow. All 35 allowed model/head/material combinations are sliced.
 Checks cover the 45 s cooling target, 5 mm/s speed floor, flow caps, nozzle/build dimensions, inherited settings,
 shared start/end commands, selected-filament PA and retention of firmware axis limits.
 The ePETG slices also verify FormFutura/PETG identity, 245 °C first layer, density and the requested fan settings.

@@ -11,14 +11,14 @@ see [third-party notices](../THIRD_PARTY_NOTICES.md). Both notices accompany pro
 
 ## Download and import the starter bundle
 
-**[Hjort-Creations-Modix-BIG-PrusaSlicer.ini](https://github.com/HjortCreations/modix-big-series/releases/download/v0.3.7/Hjort-Creations-Modix-BIG-PrusaSlicer.ini)**
+**[Hjort-Creations-Modix-BIG-PrusaSlicer.ini](https://github.com/HjortCreations/modix-big-series/releases/download/v0.3.8/Hjort-Creations-Modix-BIG-PrusaSlicer.ini)**
 
-1. In PrusaSlicer 2.9.6, choose **File > Import > Import Config Bundle** and select the downloaded file.
+1. In PrusaSlicer, choose **File > Import > Import Config Bundle** and select the downloaded file.
 2. Select your **Hjort Creations - model - head/nozzle** printer preset.
-3. Select **Hjort Creations - BIG Starter - Layer 0.4** and a matching **Hjort Creations** filament preset.
+3. Choose **BIG Starter - Layer 0.2** for Griffin 0.4 or **BIG Starter - Layer 0.4** for the other nozzles. Select a matching filament. Both standard Griffin sizes support PLA and FormFutura ePETG.
 4. Check the selected nozzle and usable build volume, set up the physical printer/upload address locally, and slice a small test.
 
-One download imports all 15 printer presets, one shared print preset and five filament presets (three PLA, two ePETG).
+One download imports all 20 printer presets, two print presets and five filament presets (three PLA, two ePETG).
 There is no user build step. Existing differently named presets are retained.
 The machine needs a working config.g/homing/bed.g and the shared stop.g, cancel.g and adaptive_mesh.g first;
 see [macro installation and requirements](../macros/README.md). The bundle does not upload system files.
@@ -42,9 +42,9 @@ Everest's verified 970 / 1030 / 2000 mm dimensions are recorded but excluded: Pr
 [limits max_print_height to 1200 mm](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.6/src/libslic3r/PrintConfig.cpp).
 These are single-tool Cartesian RRF starting presets, not IDEX or complete GEN5 firmware configurations.
 
-| PLA preset | Default nozzle, mm | Max flow, mm³/s | First / normal temperature, °C | Starting PA |
+| PLA preset | Nozzle, mm | Max flow, mm³/s | First / normal temperature, °C | Starting PA |
 |---|---|---|---|---|
-| Griffin | 0.8 | 25 | 235 / 225 | 0.015 |
+| Griffin | 0.4 or 0.8 | 25 | 235 / 225 | 0.015 |
 | Griffin High-Flow | 0.8 | 40 | 235 / 225 | 0.015 |
 | Griffin ULTRA | 1.4 | 80 | 235 / 215 | 0.035 |
 
@@ -77,7 +77,9 @@ The template's 29.99 material cost is not a verified FormFutura price, so cost i
 This is a working starting profile, not a completed material/nozzle validation. Confirm flow on other nozzles.
 Dependencies offer each ePETG preset alongside PLA only for its matching head. High-Flow has no ePETG preset yet.
 
-The shared process uses automatic widths (all width fields zero), 0.4 mm layers/first layer, two walls,
+Griffin 0.4 uses 0.2 mm layers including the first layer, four walls, four bottom layers and eight top layers.
+Use the [dedicated GEN5 IDEX package](../docs/gen5-idex.md) for machines requiring IDEX parking and homing.
+Both starter processes use automatic widths. The larger nozzles use 0.4 mm layers including the first layer, two walls,
 15% adaptive cubic infill and the existing shared start/end sequence. Infill combination is disabled for this baseline.
 Print/travel acceleration stays 250/800; feature acceleration overrides stay zero.
 Shared print defaults use 10% infill/perimeter overlap, a 0.95 bridge flow ratio and 0.05 mm G-code resolution
